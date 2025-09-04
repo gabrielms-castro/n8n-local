@@ -6,9 +6,9 @@ services:
     ports:
       - "5678:5678"
     environment:
-      - N8N_HOST=localhost
+      - N8N_HOST=127.0.0.1          
       - N8N_PORT=5678
-      - WEBHOOk_URL=http://localhost
+      - WEBHOOK_URL=http://127.0.0.1:5678
       - TZ=America/Sao_Paulo
     volumes:
       - n8n_data:/home/node/.n8n
@@ -16,9 +16,9 @@ services:
       - db
     networks:
       - app_net
-  
+
   crawl4ai:
-    image: unclecode/crawl4ai:basic-arm64
+    image: unclecode/crawl4ai:basic-amd64
     container_name: bas_crawl4ai_test
     restart: always
     ports:
@@ -26,6 +26,7 @@ services:
     environment:
       - CRAWL4AI_API_TOKEN=testauthtoken
       - TZ=America/Sao_Paulo
+    shm_size: "1g"                  
     networks:
       - app_net
 
